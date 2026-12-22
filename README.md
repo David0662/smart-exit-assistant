@@ -53,8 +53,7 @@ HC-SR04 的 ECHO 訊號須經過分壓，避免 5V 訊號直接輸入 ESP32。
 ![系統架構圖](images/system_design.png)
 
 ### 裝置爆炸圖
-
-![裝置爆炸圖](images/exploded_view.png)
+![裝置爆炸圖](images/smart_exit_wiring.png)
 
 以上圖片由 AI 輔助生成。
 
