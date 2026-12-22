@@ -29,22 +29,23 @@
 | 杜邦線 | 數條 | 元件接線 |
 | USB 傳輸線 | 1 | 供電與程式傳輸 |
 
-### GPIO 接線表
+## GPIO 接線表
 
-| 元件 | 接腳 | ESP32 |
-|---|---|---|
-| HC-SR04 | TRIG | GPIO 18 |
-| HC-SR04 | ECHO | GPIO 19（需分壓） |
-| RGB LED | R | GPIO 25 |
-| RGB LED | G | GPIO 26 |
-| RGB LED | B | GPIO 27 |
-| 蜂鳴器 | 訊號 | GPIO 23 |
-| OLED | SDA | GPIO 21 |
-| OLED | SCL | GPIO 22 |
-| 按鈕 | 訊號 | GPIO 32 |
-
-各元件需共地（GND）。
-HC-SR04 的 ECHO 訊號須經過分壓，避免 5V 訊號直接輸入 ESP32。
+| 元件 | 接腳 | ESP32 腳位 | 工作電壓 | 備註 |
+| --- | --- | --- | --- | --- |
+| HC-SR04 | TRIG | GPIO 18 | 3.3V 訊號 | 觸發超音波 |
+| HC-SR04 | ECHO | GPIO 19 | 分壓後約 3.23V | 分壓保護 |
+| HC-SR04 | VCC | VIN / 5V | 5V | 供電 |
+| RGB LED | R | GPIO 25 | 3.3V | 串聯 220Ω 電阻 |
+| RGB LED | G | GPIO 26 | 3.3V | 串聯 220Ω 電阻 |
+| RGB LED | B | GPIO 27 | 3.3V | 串聯 220Ω 電阻 |
+| 蜂鳴器 | I/O | GPIO 23 | 3.3V | 低電位觸發（Active-Low） |
+| 蜂鳴器 | VCC | 3V3 | 3.3V | 供電 |
+| OLED | SDA | GPIO 21 | 3.3V | I2C 資料線 |
+| OLED | SCL | GPIO 22 | 3.3V | I2C 時脈線 |
+| OLED | VCC | 3V3 | 3.3V | 供電 |
+| 按鈕 | 訊號 | GPIO 32 | 0～3.3V | 內部上拉，按下為 0 |
+| 所有元件 | GND／共陰極 | GND | 0V | 共地 |
 
 ## 4. 系統架構圖與裝置爆炸圖
 
