@@ -8,3 +8,4 @@ __pycache__/
 # 帳號與密碼設定
 .env
 secrets.py
+history.json

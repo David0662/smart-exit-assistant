@@ -1,0 +1,191 @@
+[
+    {
+        "id": "ebcf54b918d69efe",
+        "type": "mqtt in",
+        "z": "9e6da0aac1827c51",
+        "name": "ESP32 Distance",
+        "topic": "D1546911/aita/esp32/exit",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "0fc342ca850df5c1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 260,
+        "y": 240,
+        "wires": [
+            [
+                "8b060d30133faf35",
+                "88075177b199206e"
+            ]
+        ]
+    },
+    {
+        "id": "8b060d30133faf35",
+        "type": "debug",
+        "z": "9e6da0aac1827c51",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 440,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "88075177b199206e",
+        "type": "function",
+        "z": "9e6da0aac1827c51",
+        "name": "Get Distance",
+        "func": "if (!msg.payload || typeof msg.payload.distance_cm !== \"number\") {\n    return null;\n}\nmsg.payload = msg.payload.distance_cm;\nmsg.topic = \"Distance\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 320,
+        "wires": [
+            [
+                "135507c83e118911",
+                "fe2ecd361a4b1821"
+            ]
+        ]
+    },
+    {
+        "id": "135507c83e118911",
+        "type": "ui_gauge",
+        "z": "9e6da0aac1827c51",
+        "name": "Distance Gauge",
+        "group": "62ac4bb23eb4ccf4",
+        "order": 1,
+        "width": 6,
+        "height": 4,
+        "gtype": "gage",
+        "title": "即時距離",
+        "label": "cm",
+        "format": "{{value | number:2}}",
+        "min": 0,
+        "max": "100",
+        "colors": [
+            "#ca3838",
+            "#e6e600",
+            "#00b500"
+        ],
+        "seg1": "30",
+        "seg2": "60",
+        "diff": false,
+        "className": "",
+        "x": 620,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "fe2ecd361a4b1821",
+        "type": "ui_chart",
+        "z": "9e6da0aac1827c51",
+        "name": "Distance Chart",
+        "group": "62ac4bb23eb4ccf4",
+        "order": 2,
+        "width": 6,
+        "height": 4,
+        "label": "距離變化 (cm)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "等待距離資料",
+        "dot": true,
+        "ymin": "0",
+        "ymax": "100",
+        "removeOlder": 10,
+        "removeOlderPoints": "120",
+        "removeOlderUnit": "60",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 700,
+        "y": 380,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0fc342ca850df5c1",
+        "type": "mqtt-broker",
+        "name": "Smart Exit MQTT",
+        "broker": "mqtt.clearsky.idv.tw",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "62ac4bb23eb4ccf4",
+        "type": "ui_group",
+        "name": "距離監控",
+        "tab": "811cbe07989159ea",
+        "order": 2,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "811cbe07989159ea",
+        "type": "ui_tab",
+        "name": "Smart Exit MQTT Test",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "f084777a28f4f919",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
